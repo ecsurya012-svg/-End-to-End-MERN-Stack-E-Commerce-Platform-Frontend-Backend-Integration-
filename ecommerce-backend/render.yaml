@@ -1,0 +1,29 @@
+# Render Blueprint — deploy the API with "New > Blueprint" in Render.
+# Set the secret/synced values in the Render dashboard after the first import.
+services:
+  - type: web
+    name: ecart-api
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: MONGO_URI
+        sync: false # MongoDB Atlas connection string
+      - key: JWT_SECRET
+        generateValue: true # Render generates a long random secret
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: CLIENT_URL
+        sync: false # deployed frontend origin, e.g. https://ecart.vercel.app
+      - key: SEED_SAMPLE_DATA
+        value: true # seeds an empty Atlas database once; switch to false later
+      - key: RAPIDMINER_API_URL
+        sync: false
+      - key: RAPIDMINER_API_KEY
+        sync: false
