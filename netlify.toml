@@ -1,0 +1,24 @@
+# The deployable app is the Vite frontend in ecommerce-frontend/.
+# Without this, Netlify uploads the raw repository (no build, no index.html).
+[build]
+  base = "ecommerce-frontend"
+  command = "npm ci --include=dev && npm run build"
+  publish = "dist"
+
+# Single-page app: React Router handles every route, so fall back to index.html.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
